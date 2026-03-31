@@ -1,0 +1,955 @@
+{
+  "dialogues": [
+    {
+      "speaker": "Narrator",
+      "english": "It is raining today. So, Peppa and George cannot play outside.",
+      "chinese": "旁白：今天下雨了。所以，佩奇和乔治不能去外面玩。",
+      "grammar": "前半句是现在进行时，用来表示当下正在发生的动作（下雨）；后半句用情态动词cannot（can的否定形式）+ 动词原形play，表示“不能做某事”；so是连词，连接两个句子表示因果关系。",
+      "structure": {
+        "分句1": {
+          "It": "形式主语（指代天气）",
+          "is raining": "谓语（现在进行时）",
+          "today": "时间状语"
+        },
+        "分句2": {
+          "So": "连词（表因果）",
+          "Peppa and George": "主语",
+          "cannot play": "谓语（情态动词+动词原形）",
+          "outside": "地点状语"
+        }
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Daddy, it’s stopped raining! Can we go out to play?",
+      "chinese": "佩奇：爸爸，雨停啦！我们可以出去玩吗？",
+      "grammar": "第一句是现在完成时（it’s=it has），表示“雨停了”这个过去的动作对现在的影响（可以出去玩了）；第二句是情态动词can引导的一般疑问句，表请求，结构是Can+主语+动词原形。",
+      "structure": {
+        "分句1": {
+          "it": "主语（指代天气）",
+          "has stopped": "谓语（现在完成时）",
+          "raining": "宾语"
+        },
+        "分句2": {
+          "Can": "情态动词（表请求）",
+          "we": "主语",
+          "go out to play": "谓语（动词短语）"
+        }
+      }
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "All right, run along you two.",
+      "chinese": "猪爸爸：好的，你们两个去吧。",
+      "grammar": "All right是日常回应语；run along是固定短语（习语），此处是祈使句（省略主语you），用来温柔地让对方离开/去做某事。",
+      "structure": {
+        "All right": "回应语",
+        "run along": "谓语（动词短语）",
+        "you two": "宾语（称呼语）"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "I love muddy puddles!",
+      "chinese": "佩奇：我喜欢泥坑！",
+      "grammar": "一般现在时，用来表示喜好；muddy是形容词修饰名词puddles，作定语。",
+      "structure": {
+        "I": "主语",
+        "love": "谓语",
+        "muddy puddles": "宾语（muddy为定语修饰puddles）"
+      }
+    },
+    {
+      "speaker": "Mummy Pig",
+      "english": "Peppa, if you jump in muddy puddles, you must wear your boots.",
+      "chinese": "猪妈妈：佩奇，如果你要在泥坑里跳，必须穿上你的雨靴哦。",
+      "grammar": "if引导条件状语从句（从句用一般现在时），主句用情态动词must+动词原形，表示“必须做某事”；jump in是短语动词，wear是及物动词。",
+      "structure": {
+        "从句": {
+          "if": "连词（表条件）",
+          "you": "主语",
+          "jump in": "谓语（动词短语）",
+          "muddy puddles": "宾语"
+        },
+        "主句": {
+          "you": "主语",
+          "must wear": "谓语（情态动词+动词原形）",
+          "your boots": "宾语（your为定语修饰boots）"
+        }
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Sorry, Mummy.",
+      "chinese": "佩奇：对不起，妈妈。",
+      "grammar": "省略句，完整形式是I am sorry, Mummy.；一般现在时的省略形式，用来表达歉意。",
+      "structure": {
+        "Sorry": "表语（省略主语和系动词）",
+        "Mummy": "称呼语"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "George, if you jump in muddy puddles, you must wear your boots.",
+      "chinese": "佩奇：乔治，如果你要在泥坑里跳，必须穿上你的雨靴哦。",
+      "grammar": "和猪妈妈的句子语法一致：if条件状语从句（一般现在时）+ 主句（must+动词原形）；针对乔治的提醒，句型结构完全重复，强化条件表达。",
+      "structure": {
+        "从句": {
+          "if": "连词（表条件）",
+          "you": "主语（指代George）",
+          "jump in": "谓语（动词短语）",
+          "muddy puddles": "宾语"
+        },
+        "主句": {
+          "you": "主语",
+          "must wear": "谓语",
+          "your boots": "宾语"
+        }
+      }
+    },
+    {
+      "speaker": "George",
+      "english": "(oink oink)",
+      "chinese": "乔治：（哼哼叫）",
+      "grammar": "拟声词，无语法结构，是乔治的专属叫声。",
+      "structure": "拟声词，无句子成分"
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Come on, George. Let’s find some more puddles.",
+      "chinese": "佩奇：快来，乔治。我们再找些泥坑吧。",
+      "grammar": "Come on是祈使句（表催促）；Let’s=Let us，引导祈使句表提议，结构是Let’s+动词原形；some more修饰可数名词puddles，表示“更多的一些”。",
+      "structure": {
+        "Come on": "谓语（祈使句）",
+        "George": "称呼语",
+        "Let’s": "祈使句引导词（Let us的缩写）",
+        "find": "谓语",
+        "some more puddles": "宾语"
+      }
+    },
+    {
+      "speaker": "George",
+      "english": "(finds a big puddle and wants to jump)",
+      "chinese": "乔治：（找到一个大泥坑，想要跳进去）",
+      "grammar": "括号内是现在分词短语作伴随动作，finds是一般现在时（第三人称单数），wants to jump是“want to do”结构（想要做某事）。",
+      "structure": {
+        "finds": "谓语（第三人称单数）",
+        "a big puddle": "宾语（big为定语）",
+        "and": "连词",
+        "wants": "谓语",
+        "to jump": "宾语（动词不定式）"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Stop, George! I must check if it’s safe for you. Good, it’s safe.",
+      "chinese": "佩奇：等一下，乔治！我得检查一下这里对你来说安全不安全。好啦，很安全。",
+      "grammar": "Stop是祈使句（表命令）；must check是情态动词+动词原形；if引导宾语从句（作check的宾语）；it’s safe是主系表结构（it指代泥坑，safe是形容词作表语）。",
+      "structure": {
+        "Stop": "谓语（祈使句）",
+        "George": "称呼语",
+        "I": "主语",
+        "must check": "谓语",
+        "if it’s safe for you": "宾语从句",
+        "Good": "评注语",
+        "it": "主语",
+        "is safe": "谓语（主系表）"
+      }
+    },
+    {
+      "speaker": "Narrator",
+      "english": "(They jump in the puddles happily)",
+      "chinese": "（他们开心地在泥坑里跳来跳去）",
+      "grammar": "括号内是主谓结构，jump in是短语动词，happily是副词修饰动词jump，作状语。",
+      "structure": {
+        "They": "主语",
+        "jump in": "谓语（动词短语）",
+        "the puddles": "宾语",
+        "happily": "状语（修饰jump）"
+      }
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "Goodness me!",
+      "chinese": "猪爸爸：我的天呐！",
+      "grammar": "感叹句（习语），无完整句子结构，用来表达惊讶。",
+      "structure": "感叹习语，无句子成分"
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Daddy, Daddy! Guess what we’ve been doing?",
+      "chinese": "佩奇：爸爸，爸爸！你猜猜我们刚才在做什么？",
+      "grammar": "Guess是祈使句；what引导宾语从句（作guess的宾语）；we’ve been doing是现在完成进行时，表示“从过去开始一直做的动作”。",
+      "structure": {
+        "Daddy, Daddy": "称呼语",
+        "Guess": "谓语（祈使句）",
+        "what we’ve been doing": "宾语从句"
+      }
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "Let me guess. You’ve been jumping in muddy puddles?",
+      "chinese": "猪爸爸：让我猜猜。你们刚才在泥坑里跳来跳去？",
+      "grammar": "Let me guess是祈使句（Let sb do结构）；You’ve been jumping是现在完成进行时，表过去持续的动作；疑问句形式表猜测。",
+      "structure": {
+        "Let me guess": "祈使句（Let+宾语+动词原形）",
+        "You": "主语",
+        "have been jumping": "谓语（现在完成进行时）",
+        "in muddy puddles": "地点状语"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Yes! Yes! We’ve been jumping in muddy puddles!",
+      "chinese": "佩奇：对！对！我们刚才在泥坑里跳来跳去！",
+      "grammar": "Yes是肯定回应；We’ve been jumping是现在完成进行时，强调动作从过去持续到现在，语气兴奋。",
+      "structure": {
+        "Yes! Yes!": "回应语",
+        "We": "主语",
+        "have been jumping": "谓语",
+        "in muddy puddles": "地点状语"
+      }
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "Ho ho ho! And look at the mess you’re in.",
+      "chinese": "猪爸爸：哈哈哈！看看你们弄得多脏呀。",
+      "grammar": "Ho ho ho是拟声词（笑声）；look at是短语动词，the mess是宾语；you’re in是定语从句修饰mess，省略了that。",
+      "structure": {
+        "Ho ho ho!": "拟声词",
+        "And": "连词",
+        "look at": "谓语（动词短语）",
+        "the mess": "宾语",
+        "you’re in": "定语从句（修饰mess）"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Oops!",
+      "chinese": "佩奇：哎呀！",
+      "grammar": "感叹词，无语法结构，用来表达懊恼/意外。",
+      "structure": "感叹词，无句子成分"
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "It’s only mud. Let’s clean up quickly before Mummy sees.",
+      "chinese": "猪爸爸：没关系，只是泥而已。我们赶紧收拾干净，别让妈妈看到。",
+      "grammar": "It’s only mud是主系表结构；Let’s clean up是祈使句（clean up是短语动词）；before引导时间状语从句（省略了主语和谓语we are）。",
+      "structure": {
+        "It": "主语",
+        "is only mud": "谓语（主系表）",
+        "Let’s": "祈使句引导词",
+        "clean up": "谓语（动词短语）",
+        "quickly": "状语（修饰clean up）",
+        "before Mummy sees": "时间状语从句"
+      }
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Daddy, can you and Mummy play with us too?",
+      "chinese": "佩奇：爸爸，你和妈妈也能陪我们一起玩吗？",
+      "grammar": "can引导一般疑问句（表请求）；play with是短语动词，us是宾语；too是副词，表“也”。",
+      "structure": {
+        "Daddy": "称呼语",
+        "can": "情态动词",
+        "you and Mummy": "主语",
+        "play with": "谓语（动词短语）",
+        "us": "宾语",
+        "too": "状语"
+      }
+    },
+    {
+      "speaker": "Daddy Pig",
+      "english": "Yes! We can all play in the garden.",
+      "chinese": "猪爸爸：可以呀！我们所有人都可以去花园里玩。",
+      "grammar": "Yes是肯定回应；can play是情态动词+动词原形；all作同位语（修饰we）；in the garden是地点状语。",
+      "structure": {
+        "Yes!": "回应语",
+        "We": "主语",
+        "all": "同位语",
+        "can play": "谓语",
+        "in the garden": "地点状语"
+      }
+    },
+    {
+      "speaker": "Mummy Pig",
+      "english": "Everyone must wear their boots!",
+      "chinese": "猪妈妈：每个人都必须穿上雨靴哦！",
+      "grammar": "Everyone作主语（单数），must wear是情态动词+动词原形；their是物主代词（此处指代everyone，口语中常用）。",
+      "structure": {
+        "Everyone": "主语",
+        "must wear": "谓语",
+        "their boots": "宾语"
+      }
+    },
+    {
+      "speaker": "All",
+      "english": "Hooray!",
+      "chinese": "所有人：万岁！",
+      "grammar": "感叹词，无语法结构，用来表达欢呼。",
+      "structure": "感叹词，无句子成分"
+    },
+    {
+      "speaker": "Peppa",
+      "english": "Everyone loves jumping in muddy puddles!",
+      "chinese": "佩奇：大家都喜欢在泥坑里跳来跳去！",
+      "grammar": "一般现在时（Everyone作主语，谓语用第三人称单数loves）；jumping in muddy puddles是动名词短语作宾语。",
+      "structure": {
+        "Everyone": "主语",
+        "loves": "谓语（第三人称单数）",
+        "jumping in muddy puddles": "宾语（动名词短语）"
+      }
+    }
+  ],
+  "vocabulary": [
+    {
+      "word": "puddle",
+      "phonetic": "/ˈpʌdl/",
+      "meaning": "n. 水坑，泥坑；v. （在水坑里）溅水，趟水。日常口语中常和muddy搭配表示“泥坑”，是佩奇高频词汇。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "进阶",
+      "roots": "pudd-（泥、浆） + -le（小词后缀，表“小的东西”），合起来指“小泥坑”",
+      "exampleSentence": "There is a big puddle in the garden.",
+      "exampleCn": "花园里有一个大泥坑。",
+      "collocations": [
+        {
+          "phrase": "muddy puddle",
+          "meaning": "泥坑"
+        },
+        {
+          "phrase": "jump in puddles",
+          "meaning": "跳进水坑/泥坑"
+        },
+        {
+          "phrase": "step in a puddle",
+          "meaning": "踩进水坑"
+        }
+      ]
+    },
+    {
+      "word": "boot",
+      "phonetic": "/buːt/",
+      "meaning": "n. 靴子，雨靴；v. 踢。在文中特指“雨靴”（rain boot），是户外玩泥坑的必备物品。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "基础",
+      "roots": "源自古英语“bot”，本义为“鞋类”，后特指“长筒靴”，无明显词缀",
+      "exampleSentence": "I wear my red boots on rainy days.",
+      "exampleCn": "下雨天我穿我的红雨靴。",
+      "collocations": [
+        {
+          "phrase": "rain boots",
+          "meaning": "雨靴"
+        },
+        {
+          "phrase": "put on boots",
+          "meaning": "穿上靴子"
+        },
+        {
+          "phrase": "take off boots",
+          "meaning": "脱掉靴子"
+        }
+      ]
+    },
+    {
+      "word": "mess",
+      "phonetic": "/mes/",
+      "meaning": "n. 混乱，脏乱，一团糟；v. 弄乱，弄脏。文中指孩子们玩泥坑后身上的脏污状态。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "进阶",
+      "roots": "源自古法语“mes”（混合物），无明显词缀，延伸为“杂乱的混合物”",
+      "exampleSentence": "Your room is a mess, please tidy it up.",
+      "exampleCn": "你的房间一团糟，请收拾一下。",
+      "collocations": [
+        {
+          "phrase": "make a mess",
+          "meaning": "弄得一团糟"
+        },
+        {
+          "phrase": "clean up the mess",
+          "meaning": "清理脏乱的东西"
+        },
+        {
+          "phrase": "in a mess",
+          "meaning": "处于混乱状态"
+        }
+      ]
+    },
+    {
+      "word": "mixture",
+      "phonetic": "/ˈmɪkstʃə(r)/",
+      "meaning": "n. 混合物，混合剂。文中特指“泡泡水”（bubble mixture），由水和肥皂等混合而成。",
+      "partOfSpeech": "名词",
+      "difficulty": "进阶",
+      "roots": "mix（动词，混合） + -ture（名词后缀，表“状态/产物”）",
+      "exampleSentence": "This mixture is made of water and soap.",
+      "exampleCn": "这个混合物是由水和肥皂做成的。",
+      "collocations": [
+        {
+          "phrase": "bubble mixture",
+          "meaning": "泡泡水"
+        },
+        {
+          "phrase": "cake mixture",
+          "meaning": "蛋糕糊"
+        },
+        {
+          "phrase": "mixture of sugar and milk",
+          "meaning": "糖和牛奶的混合物"
+        }
+      ]
+    },
+    {
+      "word": "swing",
+      "phonetic": "/swɪŋ/",
+      "meaning": "n. 秋千；v. 摇摆，摆动，荡（秋千）。游乐场场景中的核心词汇，既作名词也作动词。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "基础",
+      "roots": "源自古英语“swingan”（摆动），无明显词缀，是基础动作类词汇",
+      "exampleSentence": "I like to swing on the playground swing.",
+      "exampleCn": "我喜欢在游乐场的秋千上荡来荡去。",
+      "collocations": [
+        {
+          "phrase": "push the swing",
+          "meaning": "推秋千"
+        },
+        {
+          "phrase": "tyre swing",
+          "meaning": "轮胎秋千"
+        },
+        {
+          "phrase": "swing across",
+          "meaning": "荡过去"
+        }
+      ]
+    },
+    {
+      "word": "tricycle",
+      "phonetic": "/ˈtraɪsɪkl/",
+      "meaning": "n. 三轮车。乔治的代步工具，区别于普通自行车（bicycle）。",
+      "partOfSpeech": "名词",
+      "difficulty": "高级",
+      "roots": "tri-（前缀，表“三”） + cycl（词根，表“轮子/圈”） + -e（后缀）",
+      "exampleSentence": "George rides his blue tricycle every day.",
+      "exampleCn": "乔治每天骑他的蓝色三轮车。",
+      "collocations": [
+        {
+          "phrase": "ride a tricycle",
+          "meaning": "骑三轮车"
+        },
+        {
+          "phrase": "small tricycle",
+          "meaning": "小三轮车"
+        },
+        {
+          "phrase": "plastic tricycle",
+          "meaning": "塑料三轮车"
+        }
+      ]
+    },
+    {
+      "word": "toast",
+      "phonetic": "/təʊst/",
+      "meaning": "n. 吐司，烤面包片；v. 烤（面包），敬酒。早餐场景中的核心食物词汇。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "进阶",
+      "roots": "源自拉丁语“tostus”（烤过的），无明显词缀，延伸为“烤面包”",
+      "exampleSentence": "I eat toast with jam for breakfast.",
+      "exampleCn": "我早餐吃涂了果酱的吐司。",
+      "collocations": [
+        {
+          "phrase": "toast with jam",
+          "meaning": "涂果酱的吐司"
+        },
+        {
+          "phrase": "make toast",
+          "meaning": "做吐司"
+        },
+        {
+          "phrase": "toast bread",
+          "meaning": "烤面包"
+        }
+      ]
+    },
+    {
+      "word": "spread",
+      "phonetic": "/spred/",
+      "meaning": "v. 涂抹，传播，展开；n. 涂抹酱（如果酱）。文中指“给吐司涂果酱”的动作。",
+      "partOfSpeech": "动词/名词",
+      "difficulty": "进阶",
+      "roots": "源自古英语“spreadan”（展开），无明显词缀，延伸为“涂抹”",
+      "exampleSentence": "Can you spread butter on the bread for me?",
+      "exampleCn": "你能帮我把黄油涂在面包上吗？",
+      "collocations": [
+        {
+          "phrase": "spread jam",
+          "meaning": "涂果酱"
+        },
+        {
+          "phrase": "spread on the bread",
+          "meaning": "涂在面包上"
+        },
+        {
+          "phrase": "spread the news",
+          "meaning": "传播消息"
+        }
+      ]
+    },
+    {
+      "word": "sneeze",
+      "phonetic": "/sniːz/",
+      "meaning": "v. 打喷嚏；n. 喷嚏。乔治感冒场景中的核心动作词汇。",
+      "partOfSpeech": "动词/名词",
+      "difficulty": "进阶",
+      "roots": "源自古英语“fneosan”（打喷嚏），无明显词缀，是拟声类词汇",
+      "exampleSentence": "I sneeze a lot when I have a cold.",
+      "exampleCn": "我感冒的时候会打很多喷嚏。",
+      "collocations": [
+        {
+          "phrase": "have a sneeze",
+          "meaning": "打一个喷嚏"
+        },
+        {
+          "phrase": "sneeze loudly",
+          "meaning": "大声打喷嚏"
+        },
+        {
+          "phrase": "sneeze at sth",
+          "meaning": "对某物嗤之以鼻（引申义）"
+        }
+      ]
+    },
+    {
+      "word": "medicine",
+      "phonetic": "/ˈmedsn/",
+      "meaning": "n. 药，药物；v. 给…用药。文中指治疗乔治感冒的药，是日常健康类核心词汇。",
+      "partOfSpeech": "名词/动词",
+      "difficulty": "基础",
+      "roots": "medic（词根，表“治疗/医生”） + -ine（名词后缀，表“物品”）",
+      "exampleSentence": "Take the medicine three times a day.",
+      "exampleCn": "每天吃三次药。",
+      "collocations": [
+        {
+          "phrase": "take medicine",
+          "meaning": "吃药"
+        },
+        {
+          "phrase": "liquid medicine",
+          "meaning": "药水"
+        },
+        {
+          "phrase": "cold medicine",
+          "meaning": "感冒药"
+        }
+      ]
+    },
+    {
+      "word": "flour",
+      "phonetic": "/ˈflaʊə(r)/",
+      "meaning": "n. 面粉。做蛋糕场景中的核心原料，注意和“flower（花）”发音相同。",
+      "partOfSpeech": "名词",
+      "difficulty": "进阶",
+      "roots": "源自法语“fleur”（花），因面粉细腻如花瓣而得名，无明显词缀",
+      "exampleSentence": "We need flour to make cookies.",
+      "exampleCn": "我们做饼干需要面粉。",
+      "collocations": [
+        {
+          "phrase": "wheat flour",
+          "meaning": "小麦粉"
+        },
+        {
+          "phrase": "mix flour",
+          "meaning": "搅拌面粉"
+        },
+        {
+          "phrase": "add flour",
+          "meaning": "加面粉"
+        }
+      ]
+    },
+    {
+      "word": "ingredient",
+      "phonetic": "/ɪnˈɡriːdiənt/",
+      "meaning": "n. 原料，成分，因素。文中指做蛋糕的各种材料（面粉、鸡蛋等）。",
+      "partOfSpeech": "名词",
+      "difficulty": "高级",
+      "roots": "in-（前缀，表“进入”） + gred（词根，表“走”） + -ient（名词后缀），合起来“进入制作过程的东西”",
+      "exampleSentence": "Eggs are an important ingredient for cakes.",
+      "exampleCn": "鸡蛋是蛋糕的重要原料。",
+      "collocations": [
+        {
+          "phrase": "cake ingredients",
+          "meaning": "蛋糕原料"
+        },
+        {
+          "phrase": "main ingredient",
+          "meaning": "主要成分"
+        },
+        {
+          "phrase": "key ingredient",
+          "meaning": "关键成分"
+        }
+      ]
+    },
+    {
+      "word": "oven",
+      "phonetic": "/ˈʌvn/",
+      "meaning": "n. 烤箱，烤炉。做蛋糕时用来烘烤的工具，是厨房常用设备。",
+      "partOfSpeech": "名词",
+      "difficulty": "进阶",
+      "roots": "源自古英语“ofen”（烤炉），无明显词缀，是基础家居词汇",
+      "exampleSentence": "Put the cake in the oven for 20 minutes.",
+      "exampleCn": "把蛋糕放进烤箱烤20分钟。",
+      "collocations": [
+        {
+          "phrase": "electric oven",
+          "meaning": "电烤箱"
+        },
+        {
+          "phrase": "bake in the oven",
+          "meaning": "在烤箱里烤"
+        },
+        {
+          "phrase": "preheat the oven",
+          "meaning": "预热烤箱"
+        }
+      ]
+    },
+    {
+      "word": "decorate",
+      "phonetic": "/ˈdekəreɪt/",
+      "meaning": "v. 装饰，装修，点缀。文中指给蛋糕装饰奶油和草莓。",
+      "partOfSpeech": "动词",
+      "difficulty": "进阶",
+      "roots": "decor（词根，表“装饰”） + -ate（动词后缀，表“做某事”）",
+      "exampleSentence": "We decorate the Christmas tree with lights.",
+      "exampleCn": "我们用灯装饰圣诞树。",
+      "collocations": [
+        {
+          "phrase": "decorate a cake",
+          "meaning": "装饰蛋糕"
+        },
+        {
+          "phrase": "decorate the room",
+          "meaning": "装修房间"
+        },
+        {
+          "phrase": "decorate with flowers",
+          "meaning": "用花装饰"
+        }
+      ]
+    },
+    {
+      "word": "messy",
+      "phonetic": "/ˈmesi/",
+      "meaning": "adj. 凌乱的，脏乱的，麻烦的。收拾房间场景中形容房间的状态。",
+      "partOfSpeech": "形容词",
+      "difficulty": "进阶",
+      "roots": "mess（名词，混乱） + -y（形容词后缀，表“具有…特征的”）",
+      "exampleSentence": "My desk is messy, I need to tidy it.",
+      "exampleCn": "我的书桌很乱，我需要收拾一下。",
+      "collocations": [
+        {
+          "phrase": "messy room",
+          "meaning": "凌乱的房间"
+        },
+        {
+          "phrase": "messy hair",
+          "meaning": "凌乱的头发"
+        },
+        {
+          "phrase": "messy desk",
+          "meaning": "凌乱的书桌"
+        }
+      ]
+    },
+    {
+      "word": "wardrobe",
+      "phonetic": "/ˈwɔːdrəʊb/",
+      "meaning": "n. 衣柜，衣橱。收拾房间场景中用来放衣服的家具。",
+      "partOfSpeech": "名词",
+      "difficulty": "高级",
+      "roots": "ward（词根，表“保护”） + robe（词根，表“衣服”），合起来“保护衣服的家具”",
+      "exampleSentence": "Put your coat in the wardrobe, please.",
+      "exampleCn": "请把你的外套放进衣柜里。",
+      "collocations": [
+        {
+          "phrase": "wooden wardrobe",
+          "meaning": "木质衣柜"
+        },
+        {
+          "phrase": "open the wardrobe",
+          "meaning": "打开衣柜"
+        },
+        {
+          "phrase": "wardrobe door",
+          "meaning": "衣柜门"
+        }
+      ]
+    },
+    {
+      "word": "constellation",
+      "phonetic": "/ˌkɒnstəˈleɪʃn/",
+      "meaning": "n. 星座。看星星场景中提到的“北斗七星”就是一个星座。",
+      "partOfSpeech": "名词",
+      "difficulty": "高级",
+      "roots": "con-（前缀，表“一起”） + stell（词根，表“星星”） + -ation（名词后缀），合起来“星星聚在一起的图案”",
+      "exampleSentence": "The Big Dipper is a famous constellation.",
+      "exampleCn": "北斗七星是一个著名的星座。",
+      "collocations": [
+        {
+          "phrase": "star constellation",
+          "meaning": "星座"
+        },
+        {
+          "phrase": "zodiac constellations",
+          "meaning": "十二星座"
+        },
+        {
+          "phrase": "see a constellation",
+          "meaning": "看星座"
+        }
+      ]
+    },
+    {
+      "word": "bump",
+      "phonetic": "/bʌmp/",
+      "meaning": "v. 碰撞，颠簸；n. 碰撞，肿块。骑自行车场景中指“撞到南瓜”的动作。",
+      "partOfSpeech": "动词/名词",
+      "difficulty": "进阶",
+      "roots": "拟声词（碰撞的声音），无明显词缀，是基础动作类词汇",
+      "exampleSentence": "Don’t bump into the wall when you run.",
+      "exampleCn": "跑步时别撞到墙上。",
+      "collocations": [
+        {
+          "phrase": "bump into sb/sth",
+          "meaning": "撞到某人/某物"
+        },
+        {
+          "phrase": "a bump on the head",
+          "meaning": "头上的肿块"
+        },
+        {
+          "phrase": "bump along the road",
+          "meaning": "在路上颠簸"
+        }
+      ]
+    },
+    {
+      "word": "tidy",
+      "phonetic": "/ˈtaɪdi/",
+      "meaning": "adj. 整洁的；v. 整理，收拾。收拾房间场景中的核心词汇，既作形容词也作动词。",
+      "partOfSpeech": "形容词/动词",
+      "difficulty": "基础",
+      "roots": "源自古英语“tidig”（合适的），延伸为“整洁的”，无明显词缀",
+      "exampleSentence": "Please tidy your toys after playing.",
+      "exampleCn": "玩完后请收拾你的玩具。",
+      "collocations": [
+        {
+          "phrase": "tidy up",
+          "meaning": "收拾，整理"
+        },
+        {
+          "phrase": "tidy desk",
+          "meaning": "整洁的书桌"
+        },
+        {
+          "phrase": "keep tidy",
+          "meaning": "保持整洁"
+        }
+      ]
+    },
+    {
+      "word": "grandma",
+      "phonetic": "/ˈɡrænmɑː/",
+      "meaning": "n. 奶奶，外婆（口语化）。正式写法为grandmother，是家庭称谓核心词汇。",
+      "partOfSpeech": "名词",
+      "difficulty": "基础",
+      "roots": "grand-（前缀，表“祖辈”） + ma（口语化后缀，表“妈妈”）",
+      "exampleSentence": "I visit my grandma every weekend.",
+      "exampleCn": "我每个周末都去看奶奶。",
+      "collocations": [
+        {
+          "phrase": "grandma pig",
+          "meaning": "猪奶奶"
+        },
+        {
+          "phrase": "visit grandma",
+          "meaning": "看望奶奶"
+        },
+        {
+          "phrase": "grandma’s house",
+          "meaning": "奶奶家"
+        }
+      ]
+    }
+  ],
+  "idioms": [
+    {
+      "phrase": "run along",
+      "meaning": "（温柔地）让某人走开/去做某事，去吧",
+      "literal": "跑开",
+      "example": "All right, run along you two.",
+      "exampleCn": "好的，你们两个去吧。"
+    },
+    {
+      "phrase": "goodness me",
+      "meaning": "我的天呐（表达惊讶、意外）",
+      "literal": "善良的我",
+      "example": "Goodness me! You’re all muddy!",
+      "exampleCn": "我的天呐！你们全身都是泥！"
+    },
+    {
+      "phrase": "clean up",
+      "meaning": "清理，收拾干净（尤指脏乱的东西）",
+      "literal": "弄干净",
+      "example": "Let’s clean up quickly before Mummy sees.",
+      "exampleCn": "我们赶紧收拾干净，别让妈妈看到。"
+    },
+    {
+      "phrase": "play with",
+      "meaning": "玩弄（物品）；和…一起玩（人/动物）",
+      "literal": "和…玩",
+      "example": "You shouldn’t play with your food!",
+      "exampleCn": "你们不应该玩弄食物哦！"
+    },
+    {
+      "phrase": "use up",
+      "meaning": "用完，耗尽（某物）",
+      "literal": "用掉",
+      "example": "Oh no! The bubble mixture is all used up!",
+      "exampleCn": "哦不！泡泡水全都用完了！"
+    },
+    {
+      "phrase": "hold tight",
+      "meaning": "抓紧，抓牢（提醒某人注意安全）",
+      "literal": "紧紧抓住",
+      "example": "Hold tight, George. Don’t fall off the swing.",
+      "exampleCn": "乔治，抓紧哦。别从秋千上掉下来。"
+    },
+    {
+      "phrase": "scared of heights",
+      "meaning": "恐高（害怕高处）",
+      "literal": "害怕高处",
+      "example": "Peppa, you know George is scared of heights.",
+      "exampleCn": "佩奇，你知道乔治恐高的。"
+    },
+    {
+      "phrase": "stuck in",
+      "meaning": "卡在…里，陷入…中",
+      "literal": "被困在…里",
+      "example": "Peppa is stuck in the tyre swing.",
+      "exampleCn": "佩奇卡在轮胎秋千上了。"
+    },
+    {
+      "phrase": "catch a cold",
+      "meaning": "感冒（患上感冒）",
+      "literal": "抓住感冒",
+      "example": "George has caught a cold, he needs to rest.",
+      "exampleCn": "乔治感冒了，他需要休息。"
+    },
+    {
+      "phrase": "take medicine",
+      "meaning": "吃药（服用药物）",
+      "literal": "拿药/吃药",
+      "example": "George, it’s time to take your medicine.",
+      "exampleCn": "乔治，该吃药啦。"
+    },
+    {
+      "phrase": "slow down",
+      "meaning": "慢下来，减速（提醒注意安全）",
+      "literal": "慢下来",
+      "example": "Peppa, slow down! Be careful on your bicycle!",
+      "exampleCn": "佩奇，慢一点！骑自行车小心点！"
+    },
+    {
+      "phrase": "bump into",
+      "meaning": "撞到…上，偶遇某人",
+      "literal": "撞到…里",
+      "example": "Peppa stops suddenly to avoid bumping into the pumpkin.",
+      "exampleCn": "佩奇突然停下来，避免撞到南瓜。"
+    },
+    {
+      "phrase": "tidy up",
+      "meaning": "收拾，整理（房间/物品）",
+      "literal": "弄整洁",
+      "example": "Your room is messy, you need to tidy it up.",
+      "exampleCn": "你们的房间太乱啦，你们需要把它收拾干净。"
+    },
+    {
+      "phrase": "look after",
+      "meaning": "照顾，照料（某人/某物）",
+      "literal": "看着…后面",
+      "example": "Can I look after George, Mummy?",
+      "exampleCn": "妈妈，我能照顾乔治吗？"
+    },
+    {
+      "phrase": "spread on",
+      "meaning": "把…涂抹在…上",
+      "literal": "铺在…上",
+      "example": "I can spread jam on my toast by myself.",
+      "exampleCn": "我可以自己给吐司涂果酱啦。"
+    }
+  ],
+  "grammarPoints": [
+    {
+      "title": "现在进行时",
+      "explanation": "用来表示“现在正在发生的动作”或者“当前的状态”，比如“正在下雨”“正在玩”。句子里会有am/is/are，后面跟动词的-ing形式。",
+      "example": "It is raining today.",
+      "pattern": "主语 + am/is/are + 动词-ing形式 (+ 其他)"
+    },
+    {
+      "title": "情态动词can/cannot",
+      "explanation": "can表示“能、可以、会”，cannot（也可以写成can’t）是它的否定形式，意思是“不能、不可以”。不管主语是谁，can/cannot后面都要跟动词原形。",
+      "example": "Can we go out to play? / So, Peppa and George cannot play outside.",
+      "pattern": "主语 + can/cannot + 动词原形 (+ 其他)；Can + 主语 + 动词原形 (+ 其他)？（疑问句）"
+    },
+    {
+      "title": "情态动词must",
+      "explanation": "must表示“必须、一定要”，语气比can强，强调“义务/要求”。must后面也跟动词原形，没有人称变化。",
+      "example": "Peppa, if you jump in muddy puddles, you must wear your boots.",
+      "pattern": "主语 + must + 动词原形 (+ 其他)"
+    },
+    {
+      "title": "祈使句",
+      "explanation": "用来表示“请求、命令、建议、催促”的句子，通常省略主语（你/你们），直接以动词原形开头，比如“快过来”“停下来”。",
+      "example": "Stop, George! / Let’s find some more puddles.",
+      "pattern": "动词原形 + 其他；Let’s + 动词原形 + 其他（表提议）"
+    },
+    {
+      "title": "一般现在时",
+      "explanation": "用来表示“经常做的动作、喜好、客观事实”。如果主语是“他/她/它/每个人”（第三人称单数），动词要加-s/-es；其他主语用动词原形。",
+      "example": "Everyone loves jumping in muddy puddles!",
+      "pattern": "主语（非三单） + 动词原形 (+ 其他)；主语（三单） + 动词-s/-es (+ 其他)"
+    },
+    {
+      "title": "现在完成时",
+      "explanation": "用来表示“过去做的动作对现在有影响”，或者“动作从过去开始一直做到现在”。结构是have/has + 动词的过去分词（动词的变形）。",
+      "example": "It’s stopped raining! / George has caught a cold.",
+      "pattern": "主语 + have/has + 动词过去分词 (+ 其他)"
+    },
+    {
+      "title": "if引导的条件状语从句",
+      "explanation": "由if（如果）引导的句子，用来表示“条件”，后面跟的主句表示“结果”。从句用一般现在时，主句可以用情态动词（must/can）。",
+      "example": "If you jump in muddy puddles, you must wear your boots.",
+      "pattern": "If + 主语 + 一般现在时 (+ 其他)，主语 + 情态动词 + 动词原形 (+ 其他)"
+    },
+    {
+      "title": "主谓宾结构",
+      "explanation": "句子最基础的结构，“主语”是“谁/什么”，“谓语”是“做什么/是什么”，“宾语”是“动作的对象”。比如“佩奇喜欢泥坑”中，佩奇是主语，喜欢是谓语，泥坑是宾语。",
+      "example": "Peppa loves muddy puddles!",
+      "pattern": "主语 + 谓语（动词） + 宾语 (+ 其他)"
+    },
+    {
+      "title": "主系表结构",
+      "explanation": "用来表示“某人/某物是什么/怎么样”，“系动词”通常是is/am/are，“表语”可以是形容词、名词等。比如“天是安全的”中，天是主语，是是系动词，安全的是表语。",
+      "example": "It’s safe. / Your room is messy.",
+      "pattern": "主语 + is/am/are + 表语（形容词/名词） (+ 其他)"
+    },
+    {
+      "title": "现在完成进行时",
+      "explanation": "用来强调“动作从过去开始，一直持续到现在，还可能继续”，语气更强烈。结构是have/has been + 动词-ing形式。",
+      "example": "You’ve been jumping in muddy puddles?",
+      "pattern": "主语 + have/has been + 动词-ing形式 (+ 其他)"
+    }
+  ]
+}
