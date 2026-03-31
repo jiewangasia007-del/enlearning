@@ -511,13 +511,31 @@ async function loadDataJson(){
     if(!res.ok) return false;
     const data = await res.json();
     let d = Array.isArray(data) ? data : [data];
+
     d.forEach(ep=>{
+      // 确保有 id
       if(!ep.id) ep.id = Date.now() + Math.floor(Math.random()*10000);
-      if(!ep.dialogues) throw new Error('需要dialogues数组');
+
+      // 确保有 title 和 description
+      if(!ep.title) ep.title = '佩奇学英语 - 泥坑篇';
+
+      // 确保有 dialogues
+      if(!ep.dialogues || !Array.isArray(ep.dialogues)) throw new Error('需要dialogues数组');
+
+      // 处理 dialogues 中的 structure 对象转换为字符串
+      ep.dialogues.forEach(dl => {
+        if(dl.structure && typeof dl.structure === 'object'){
+          dl.structure = Object.entries(dl.structure)
+            .map(([k, v]) => `${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}`)
+            .join('\n');
+        }
+      });
+
       const ei = eps.findIndex(e => e.id === ep.id);
       if(ei > -1) eps[ei] = ep;
       else eps.push(ep);
     });
+
     saveEp();
     localStorage.setItem(LS_LOADED, 'true');
     return true;
