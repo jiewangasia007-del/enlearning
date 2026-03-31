@@ -223,6 +223,7 @@
     </div>
   </div>
   <div class="hd-r">
+    <button class="btn" onclick="reloadDataJson()">🔄 恢复预制数据</button>
     <button class="btn" onclick="exportVocab()">📤 导出笔记</button>
     <button class="btn" onclick="clearAllData()">🗑️ 清空数据</button>
     <button class="btn btn-p" onclick="openModal()">➕ 导入台词</button>
@@ -502,13 +503,42 @@ const TTS = {
 
 // ==================== APP STATE ====================
 let eps=[], cur=null, showCn=true, showGr=true, showSt=false, fSize=16, aTab='vocab', vFil='all', mastered={};
-const LS_EP='sl3_ep', LS_MA='sl3_ma';
+const LS_EP='sl3_ep', LS_MA='sl3_ma', LS_LOADED='sl3_loaded';
 
-function init(){
+async function loadDataJson(){
+  try{
+    const res = await fetch('./data.json');
+    if(!res.ok) return false;
+    const data = await res.json();
+    let d = Array.isArray(data) ? data : [data];
+    d.forEach(ep=>{
+      if(!ep.id) ep.id = Date.now() + Math.floor(Math.random()*10000);
+      if(!ep.dialogues) throw new Error('需要dialogues数组');
+      const ei = eps.findIndex(e => e.id === ep.id);
+      if(ei > -1) eps[ei] = ep;
+      else eps.push(ep);
+    });
+    saveEp();
+    localStorage.setItem(LS_LOADED, 'true');
+    return true;
+  }catch(e){
+    console.log('未找到 data.json 或加载失败:', e.message);
+    return false;
+  }
+}
+
+async function init(){
   const s=localStorage.getItem(LS_EP);
   if(s){try{eps=JSON.parse(s)}catch(e){eps=[]}}
   const m=localStorage.getItem(LS_MA);
   if(m){try{mastered=JSON.parse(m)}catch(e){}}
+
+  // 如果本地没有数据，尝试加载 data.json
+  if(eps.length === 0){
+    const loaded = await loadDataJson();
+    if(loaded) console.log('✅ 已从 data.json 加载预制数据');
+  }
+
   TTS.init();
   renderGrid();updTotal();
 }
@@ -542,6 +572,19 @@ function updTotal(){let t=0,m=0;eps.forEach(e=>{t+=e.dialogues.length;m+=(master
 function toggleEpPanel(){const a=document.getElementById('epArea');a.classList.toggle('collapsed');document.getElementById('epIcon').textContent=a.classList.contains('collapsed')?'▶':'▼'}
 function delEp(i){if(!confirm(`删除「${eps[i].title}」？`))return;delete mastered[`ep_${eps[i].id}`];eps.splice(i,1);if(cur?.id===eps[i]?.id){cur=null;renderMain()}saveEp();saveMa();renderGrid();updTotal()}
 function clearAllData(){if(!confirm('清空所有数据？'))return;eps=[];cur=null;mastered={};localStorage.removeItem(LS_EP);localStorage.removeItem(LS_MA);renderGrid();updTotal();renderMain();document.getElementById('statsBar').classList.remove('show')}
+async function reloadDataJson(){
+  if(!confirm('确认从 data.json 重新加载预制数据？\n（当前数据将被覆盖）'))return;
+  const loaded = await loadDataJson();
+  if(loaded){
+    renderGrid();updTotal();
+    if(eps.length > 0){
+      selEp(0);
+      alert('✅ 已成功加载预制数据！');
+    }
+  }else{
+    alert('❌ 未找到 data.json 文件或加载失败\n请确保 data.json 文件与 learning.html 在同一目录下');
+  }
+}
 
 // ==================== SELECT ====================
 function selEp(i){
