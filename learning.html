@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美剧台词英语学习系统</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg1:#0f172a;--bg2:#1e293b;--bg3:#334155;
+    --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;
+    --acc:#3b82f6;--acc2:#2563eb;--accL:rgba(59,130,246,.15);
+    --grn:#10b981;--grnL:rgba(16,185,129,.15);
+    --org:#f59e0b;--orgL:rgba(245,158,11,.15);
+    --red:#ef4444;--redL:rgba(239,68,68,.15);
+    --pur:#8b5cf6;--purL:rgba(139,92,246,.15);
+    --cyn:#06b6d4;--cynL:rgba(6,182,212,.15);
+    --bdr:#334155;--r:12px;--rs:8px
+  }
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Noto Sans SC',sans-serif;background:var(--bg1);color:var(--t1);line-height:1.6;min-height:100vh}
+
+  .hd{background:linear-gradient(135deg,#1e293b,#0f172a);border-bottom:1px solid var(--bdr);padding:14px 28px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+  .hd-l{display:flex;align-items:center;gap:14px}
+  .logo{font-size:22px;font-weight:800;background:linear-gradient(135deg,#3b82f6,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .logo-s{font-size:11px;color:var(--t3)}
+  .hd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  .btn{padding:7px 15px;border-radius:var(--rs);border:1px solid var(--bdr);background:var(--bg2);color:var(--t1);cursor:pointer;font-size:12px;font-weight:500;transition:all .2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+  .btn:hover{background:var(--bg3);transform:translateY(-1px)}
+  .btn-p{background:var(--acc);border-color:var(--acc);color:#fff}
+  .btn-p:hover{background:var(--acc2)}
+  .btn-g{background:var(--grn);border-color:var(--grn);color:#fff}
+  .btn-sm{padding:4px 10px;font-size:11px}
+
+  /* Episode Area */
+  .ep-area{padding:18px 28px;border-bottom:1px solid var(--bdr);background:var(--bg2)}
+  .ep-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;cursor:pointer}
+  .ep-title{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+  .ep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px}
+  .ep-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px 13px;cursor:pointer;transition:all .2s;position:relative}
+  .ep-card:hover{border-color:var(--acc);background:var(--accL);transform:translateY(-2px)}
+  .ep-card.act{border-color:var(--acc);background:var(--accL)}
+  .ep-num{font-size:10px;color:var(--acc);font-weight:700;letter-spacing:1px}
+  .ep-name{font-size:13px;font-weight:600;margin-top:2px}
+  .ep-desc{font-size:11px;color:var(--t3);margin-top:1px}
+  .ep-prog{margin-top:5px;height:3px;background:var(--bdr);border-radius:2px;overflow:hidden}
+  .ep-prog-bar{height:100%;background:var(--grn);border-radius:2px;transition:width .3s}
+  .ep-st{position:absolute;top:8px;right:8px;font-size:12px}
+  .ep-area.collapsed .ep-grid{display:none}
+  .ep-del{position:absolute;bottom:6px;right:8px;font-size:10px;color:var(--t3);cursor:pointer;opacity:0;transition:opacity .2s}
+  .ep-card:hover .ep-del{opacity:1}
+  .ep-del:hover{color:var(--red)}
+
+  .stats{display:none;gap:14px;padding:9px 28px;background:var(--bg2);border-bottom:1px solid var(--bdr);font-size:11px;color:var(--t3);flex-wrap:wrap}
+  .stats.show{display:flex}
+  .st-v{color:var(--t1);font-weight:700}
+
+  .main{display:grid;grid-template-columns:1fr 380px;height:calc(100vh - 155px);overflow:hidden}
+
+  /* Dialogue */
+  .dl-pan{padding:18px 24px;overflow-y:auto;border-right:1px solid var(--bdr)}
+  .dl-pan::-webkit-scrollbar{width:5px}
+  .dl-pan::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
+
+  .dl-ctrl{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--bdr)}
+  .tgl-l{font-size:11px;color:var(--t2);display:flex;align-items:center;gap:4px;margin-right:2px}
+  .tgl{position:relative;width:36px;height:19px;cursor:pointer;display:inline-block;vertical-align:middle}
+  .tgl input{display:none}
+  .tgl-s{position:absolute;inset:0;background:var(--bdr);border-radius:10px;transition:.3s}
+  .tgl-s::before{content:'';position:absolute;width:15px;height:15px;left:2px;bottom:2px;background:#fff;border-radius:50%;transition:.3s}
+  .tgl input:checked+.tgl-s{background:var(--acc)}
+  .tgl input:checked+.tgl-s::before{transform:translateX(17px)}
+
+  .dl-item{padding:12px 14px;margin-bottom:6px;border-radius:var(--rs);transition:all .2s;cursor:pointer;border:1px solid transparent;position:relative}
+  .dl-item:hover{background:var(--bg2);border-color:var(--bdr)}
+  .dl-item.act-s{background:var(--accL);border-color:var(--acc)}
+  .dl-item.done{border-left:3px solid var(--grn);opacity:.55}
+
+  .dl-sp{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+  .sp0{color:var(--acc)}.sp1{color:var(--pur)}.sp2{color:var(--org)}.sp3{color:var(--grn)}.sp4{color:var(--cyn)}
+
+  .dl-en{font-size:16px;font-weight:500;line-height:1.8;margin-bottom:2px}
+  .dl-en .w{cursor:pointer;padding:1px 2px;border-radius:3px;transition:all .15s}
+  .dl-en .w:hover{background:var(--accL);color:var(--acc)}
+  .dl-en .w.h-b{background:var(--grnL);color:var(--grn);font-weight:600}
+  .dl-en .w.h-i{background:var(--orgL);color:var(--org);font-weight:600}
+  .dl-en .w.h-a{background:var(--redL);color:var(--red);font-weight:600}
+
+  .dl-cn{font-size:13px;color:var(--t3);margin-top:4px;border-left:2px solid var(--bdr);padding-left:10px;transition:all .3s}
+  .dl-cn.hid{opacity:0;height:0;margin:0;padding:0;overflow:hidden;border:none}
+  .dl-gr{font-size:11px;color:var(--cyn);margin-top:5px;padding:7px 11px;background:var(--cynL);border-radius:6px;line-height:1.7;transition:all .3s}
+  .dl-gr.hid{opacity:0;height:0;margin:0;padding:0;overflow:hidden}
+  .dl-st{font-size:11px;color:var(--pur);margin-top:5px;padding:7px 11px;background:var(--purL);border-radius:6px;line-height:1.7;transition:all .3s}
+  .dl-st.hid{opacity:0;height:0;margin:0;padding:0;overflow:hidden}
+
+  .s-act{position:absolute;right:8px;top:10px;display:flex;gap:3px;opacity:0;transition:opacity .2s}
+  .dl-item:hover .s-act{opacity:1}
+  .s-btn{width:24px;height:24px;border:none;background:var(--bg1);color:var(--t2);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;transition:all .2s}
+  .s-btn:hover{background:var(--acc);color:#fff}
+
+  .lgd{display:flex;gap:10px;font-size:10px;margin-left:auto}
+  .lgd-i{display:flex;align-items:center;gap:3px}
+  .lgd-d{width:8px;height:8px;border-radius:50%}
+  .lgd-d.b{background:var(--grn)}.lgd-d.i{background:var(--org)}.lgd-d.a{background:var(--red)}
+
+  /* ===== TTS Control Panel ===== */
+  .tts-panel{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:12px 14px;margin-bottom:14px}
+  .tts-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .tts-row:last-child{margin-bottom:0}
+  .tts-label{font-size:11px;color:var(--t3);font-weight:600;min-width:40px}
+  .tts-select{background:var(--bg2);border:1px solid var(--bdr);color:var(--t1);padding:5px 8px;border-radius:6px;font-size:11px;flex:1;max-width:260px;cursor:pointer}
+  .tts-select:focus{outline:none;border-color:var(--acc)}
+  .tts-range{-webkit-appearance:none;background:var(--bdr);height:4px;border-radius:2px;outline:none;flex:1;max-width:120px;cursor:pointer}
+  .tts-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;background:var(--acc);border-radius:50%;cursor:pointer}
+  .tts-val{font-size:11px;color:var(--acc);font-weight:600;min-width:30px;text-align:center}
+  .tts-quality{font-size:10px;padding:3px 8px;border-radius:10px;font-weight:600}
+  .tts-quality.q-high{background:var(--grnL);color:var(--grn)}
+  .tts-quality.q-mid{background:var(--orgL);color:var(--org)}
+  .tts-quality.q-low{background:var(--redL);color:var(--red)}
+  .tts-tip{font-size:10px;color:var(--t3);line-height:1.5;padding:6px 10px;background:var(--bg2);border-radius:6px;margin-top:6px}
+  .tts-test{padding:4px 12px;font-size:11px}
+
+  /* Vocab Panel */
+  .vp{background:var(--bg2);overflow-y:auto;display:flex;flex-direction:column}
+  .vp::-webkit-scrollbar{width:5px}
+  .vp::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:3px}
+  .vp-tabs{display:flex;gap:3px;background:var(--bg1);border-radius:var(--rs);padding:3px;margin:12px 12px 0;position:sticky;top:0;z-index:10}
+  .vp-tab{flex:1;padding:6px;border:none;background:transparent;color:var(--t3);cursor:pointer;border-radius:6px;font-size:11px;font-weight:600;text-align:center;transition:all .2s}
+  .vp-tab.on{background:var(--acc);color:#fff}
+  .vp-tab:hover:not(.on){color:var(--t1);background:var(--bg3)}
+  .vp-body{padding:12px;flex:1;overflow-y:auto}
+
+  .df{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+  .df-b{padding:3px 9px;border-radius:12px;border:1px solid var(--bdr);background:var(--bg1);color:var(--t3);cursor:pointer;font-size:10px;font-weight:600;transition:all .2s}
+  .df-b.on{border-color:var(--acc);color:var(--acc);background:var(--accL)}
+
+  .vc{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px;margin-bottom:7px;transition:all .2s;cursor:pointer}
+  .vc:hover{border-color:var(--acc)}
+  .vc.exp .vc-det{display:block}
+  .vc-hd{display:flex;justify-content:space-between;align-items:flex-start}
+  .vc-w{font-size:16px;font-weight:700;color:var(--acc)}
+  .vc-badges{display:flex;gap:3px}
+  .vc-pos{font-size:9px;color:var(--t3);background:var(--bg2);padding:2px 6px;border-radius:10px}
+  .vc-diff{font-size:9px;padding:2px 6px;border-radius:10px;font-weight:700}
+  .vc-diff.b{background:var(--grnL);color:var(--grn)}.vc-diff.i{background:var(--orgL);color:var(--org)}.vc-diff.a{background:var(--redL);color:var(--red)}
+  .vc-ph{font-size:12px;color:var(--t2);font-family:monospace;cursor:pointer;margin-top:1px}
+  .vc-ph:hover{color:var(--acc)}
+  .vc-m{font-size:13px;color:var(--t1);margin-top:3px;font-weight:500}
+  .vc-ex{font-size:11px;color:var(--t2);margin-top:4px;padding:5px 9px;background:var(--bg2);border-radius:6px;font-style:italic}
+  .vc-exc{font-style:normal;color:var(--t3);margin-top:1px;font-size:10px}
+  .vc-det{display:none;margin-top:9px;padding-top:9px;border-top:1px solid var(--bdr)}
+  .vc-sec{margin-bottom:7px}
+  .vc-sec-t{font-size:10px;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}
+  .vc-sec-c{font-size:12px;color:var(--t2);line-height:1.7}
+  .col-i{padding:4px 9px;background:var(--bg2);border-radius:6px;margin-bottom:3px;font-size:11px}
+  .col-p{color:var(--org);font-weight:600}
+  .col-m{color:var(--t3);margin-left:5px}
+
+  .id-c{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px;margin-bottom:7px;border-left:3px solid var(--org)}
+  .id-p{font-size:14px;font-weight:700;color:var(--org);margin-bottom:2px}
+  .id-l{font-size:11px;color:var(--t3);margin-bottom:3px}
+  .id-m{font-size:12px;color:var(--t1);margin-bottom:5px}
+  .id-ex{font-size:11px;color:var(--t2);font-style:italic;padding:5px 9px;background:var(--bg2);border-radius:6px}
+  .id-exc{font-size:10px;color:var(--t3);font-style:normal;margin-top:1px}
+
+  .gr-c{background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:12px;margin-bottom:7px;border-left:3px solid var(--cyn)}
+  .gr-t{font-size:14px;font-weight:700;color:var(--cyn);margin-bottom:5px}
+  .gr-exp{font-size:12px;color:var(--t1);line-height:1.8;margin-bottom:6px}
+  .gr-pat{font-size:12px;padding:7px 11px;background:var(--cynL);border-radius:6px;font-family:monospace;color:var(--cyn);font-weight:600;margin-bottom:5px}
+  .gr-ex{font-size:11px;color:var(--t2);font-style:italic;padding:5px 9px;background:var(--bg2);border-radius:6px}
+
+  .mo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:1000;align-items:center;justify-content:center}
+  .mo.show{display:flex}
+  .mo-box{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);width:92%;max-width:700px;max-height:85vh;overflow-y:auto;padding:22px}
+  .mo-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .mo-t{font-size:17px;font-weight:700}
+  .mo-x{width:28px;height:28px;border:none;background:var(--bg1);color:var(--t2);border-radius:50%;cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center}
+  .mo-x:hover{background:var(--red);color:#fff}
+  .fm-l{display:block;font-size:12px;font-weight:600;color:var(--t2);margin-bottom:4px}
+  .fm-ta{width:100%;min-height:260px;background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);color:var(--t1);padding:11px;font-size:12px;font-family:'Fira Code',Consolas,monospace;resize:vertical;line-height:1.6}
+  .fm-ta:focus{outline:none;border-color:var(--acc)}
+  .fm-h{font-size:10px;color:var(--t3);margin-top:5px;line-height:1.7}
+  .fu{border:2px dashed var(--bdr);border-radius:var(--rs);padding:18px;text-align:center;cursor:pointer;transition:all .2s;margin-bottom:10px}
+  .fu:hover{border-color:var(--acc);background:var(--accL)}
+
+  .welc{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center;padding:40px;grid-column:1/-1}
+  .welc-ic{font-size:52px;margin-bottom:10px}
+  .welc-t{font-size:20px;font-weight:700;margin-bottom:8px}
+  .welc-d{font-size:13px;color:var(--t3);max-width:420px;line-height:1.8}
+
+  .tip{position:fixed;background:var(--bg1);border:1px solid var(--bdr);border-radius:var(--rs);padding:9px 12px;box-shadow:0 4px 20px rgba(0,0,0,.3);z-index:500;max-width:280px;pointer-events:none;display:none}
+  .tip.show{display:block}
+  .tip-w{font-size:14px;font-weight:700;color:var(--acc)}
+  .tip-p{font-size:11px;color:var(--t3);font-family:monospace}
+  .tip-m{font-size:12px;color:var(--t1);margin-top:2px}
+  .tip-d{font-size:10px;margin-top:2px}
+
+  .empty{text-align:center;padding:60px 20px;grid-column:1/-1}
+  .empty-ic{font-size:48px;margin-bottom:12px}
+  .empty-t{font-size:18px;font-weight:600;margin-bottom:6px}
+  .empty-d{font-size:13px;color:var(--t3);margin-bottom:16px;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  .anim{animation:fadeIn .3s ease forwards}
+
+  @media(max-width:960px){
+    .main{grid-template-columns:1fr;height:auto}
+    .vp{border-top:1px solid var(--bdr);max-height:50vh}
+    .hd{padding:10px 14px;flex-wrap:wrap;gap:6px}
+    .ep-area{padding:10px 14px}
+    .dl-pan{padding:12px}
+    .ep-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-l">
+    <div>
+      <div class="logo">📺 ScriptLearn</div>
+      <div class="logo-s">美剧台词英语学习 · 基础入门版</div>
+    </div>
+  </div>
+  <div class="hd-r">
+    <button class="btn" onclick="exportVocab()">📤 导出笔记</button>
+    <button class="btn" onclick="clearAllData()">🗑️ 清空数据</button>
+    <button class="btn btn-p" onclick="openModal()">➕ 导入台词</button>
+  </div>
+</header>
+
+<div class="ep-area" id="epArea">
+  <div class="ep-hd" onclick="toggleEpPanel()">
+    <div class="ep-title"><span id="epIcon">▼</span> 学习片段 <span style="font-size:11px;color:var(--t3);font-weight:400" id="epCnt">(暂无数据)</span></div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <span style="font-size:11px;color:var(--t3)">总进度</span>
+      <div style="width:90px;height:5px;background:var(--bdr);border-radius:3px;overflow:hidden">
+        <div id="totalProg" style="height:100%;background:var(--grn);border-radius:3px;width:0%;transition:width .5s"></div>
+      </div>
+      <span style="font-size:11px;color:var(--grn);font-weight:600" id="totalPct">0%</span>
+    </div>
+  </div>
+  <div class="ep-grid" id="epGrid">
+    <div class="empty">
+      <div class="empty-ic">📭</div>
+      <div class="empty-t">还没有学习内容</div>
+      <div class="empty-d">点击右上角「➕ 导入台词」按钮，上传 JSON 文件开始学习</div>
+      <button class="btn btn-p" onclick="openModal()">➕ 导入台词</button>
+    </div>
+  </div>
+</div>
+
+<div class="stats" id="statsBar">
+  <div>📖 <span class="st-v" id="stT">-</span></div>
+  <div>💬 句子: <span class="st-v" id="stS">0</span></div>
+  <div>📝 词汇: <span class="st-v" id="stW">0</span></div>
+  <div>🔥 短语: <span class="st-v" id="stI">0</span></div>
+  <div>📐 语法: <span class="st-v" id="stG">0</span></div>
+</div>
+
+<div class="main" id="mainBox">
+  <div class="welc">
+    <div class="welc-ic">🎬</div>
+    <div class="welc-t">导入台词，开始学习</div>
+    <div class="welc-d">准备好你的美剧台词 JSON 文件，点击导入即可开始。<br><br>🟢绿色=基础 🟠橙色=进阶 🔴红色=高级<br>💡 <b>推荐使用 Edge 浏览器</b>，朗读效果接近真人！</div>
+  </div>
+</div>
+
+<div class="tip" id="wTip">
+  <div class="tip-w" id="tipW"></div>
+  <div class="tip-p" id="tipP"></div>
+  <div class="tip-m" id="tipM"></div>
+  <div class="tip-d" id="tipD"></div>
+</div>
+
+<div class="mo" id="modal">
+  <div class="mo-box">
+    <div class="mo-hd">
+      <div class="mo-t">📥 导入台词片段</div>
+      <button class="mo-x" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fu" onclick="document.getElementById('fInput').click()">
+      <div style="font-size:26px;margin-bottom:4px">📁</div>
+      <div style="font-size:11px;color:var(--t3)">点击上传 JSON 文件</div>
+      <input type="file" id="fInput" accept=".json" style="display:none" onchange="handleFile(event)">
+    </div>
+    <div style="margin-bottom:12px">
+      <label class="fm-l">或直接粘贴 JSON：</label>
+      <textarea class="fm-ta" id="jsonIn" placeholder='粘贴 JSON 数据...'></textarea>
+      <div class="fm-h">
+        💡 格式：每个片段含 id, title, dialogues。可选 vocabulary, idioms, grammarPoints。<br>
+        📋 让ChatGPT生成：<em>"我英语约初中水平，请将这段美剧台词整理成JSON，含dialogues(speaker/english/chinese/grammar/structure)、vocabulary(word/phonetic/meaning/partOfSpeech/difficulty/roots/exampleSentence/exampleCn/collocations)、idioms(phrase/meaning/literal/example/exampleCn)、grammarPoints(title/explanation/example/pattern)"</em>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn" onclick="loadTpl()">📋 模板</button>
+      <button class="btn btn-p" onclick="doImport()">✅ 导入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== TTS ENGINE ====================
+const TTS = {
+  voices: [],
+  selectedVoice: null,
+  rate: 0.9,
+  pitch: 1.0,
+
+  // 高质量语音关键词（优先级从高到低）
+  premiumKeywords: [
+    // Edge / Windows 神经网络语音（最佳）
+    'Jenny', 'Aria', 'Guy', 'Sara', 'Davis', 'Jane', 'Jason', 'Nancy',
+    'Michelle', 'Ana', 'Andrew', 'Emma', 'Brian', 'Christopher',
+    // 含 Online 或 Natural 标识的
+    'Online', 'Natural', 'Neural',
+    // macOS 高质量语音
+    'Samantha', 'Karen', 'Daniel', 'Moira', 'Rishi', 'Tessa',
+    // Google 高质量
+    'Google US English', 'Google UK English Female', 'Google UK English Male'
+  ],
+
+  // 可接受的英语语音
+  englishLangs: ['en-US','en-GB','en-AU','en-CA','en-IN','en-NZ','en-ZA','en-IE','en'],
+
+  init() {
+    const loadVoices = () => {
+      const all = speechSynthesis.getVoices();
+      // 只保留英语语音
+      this.voices = all.filter(v =>
+        this.englishLangs.some(l => v.lang.startsWith(l.split('-')[0]) && v.lang.includes('en') || v.lang === l)
+      ).filter(v => v.lang.match(/^en/i));
+
+      if (this.voices.length === 0) {
+        this.voices = all.filter(v => v.lang.match(/^en/i));
+      }
+
+      // 按质量排序
+      this.voices.sort((a, b) => this.getScore(b) - this.getScore(a));
+
+      // 恢复上次选择的语音
+      const savedVoice = localStorage.getItem('sl_voice');
+      if (savedVoice) {
+        this.selectedVoice = this.voices.find(v => v.name === savedVoice) || this.voices[0];
+      } else {
+        this.selectedVoice = this.voices[0] || null;
+      }
+
+      // 恢复语速语调
+      const savedRate = localStorage.getItem('sl_rate');
+      const savedPitch = localStorage.getItem('sl_pitch');
+      if (savedRate) this.rate = parseFloat(savedRate);
+      if (savedPitch) this.pitch = parseFloat(savedPitch);
+
+      this.updateUI();
+    };
+
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+    // 某些浏览器需要延迟加载
+    setTimeout(loadVoices, 500);
+    setTimeout(loadVoices, 1500);
+  },
+
+  getScore(voice) {
+    let score = 0;
+    const name = voice.name.toLowerCase();
+    const lang = voice.lang;
+
+    // 优先美式英语
+    if (lang === 'en-US') score += 10;
+    else if (lang === 'en-GB') score += 8;
+    else if (lang.startsWith('en')) score += 5;
+
+    // 检查高质量关键词
+    this.premiumKeywords.forEach((kw, idx) => {
+      if (voice.name.includes(kw)) {
+        score += 50 - idx; // 越前面的关键词分越高
+      }
+    });
+
+    // Neural / Online / Natural 标识加分
+    if (name.includes('neural') || name.includes('natural')) score += 40;
+    if (name.includes('online')) score += 35;
+
+    // 非本地语音通常质量更高（Edge的在线语音）
+    if (!voice.localService) score += 15;
+
+    return score;
+  },
+
+  getQualityLabel(voice) {
+    if (!voice) return { text: '未知', cls: 'q-low' };
+    const score = this.getScore(voice);
+    if (score >= 50) return { text: '🎯 高质量', cls: 'q-high' };
+    if (score >= 20) return { text: '👍 中等', cls: 'q-mid' };
+    return { text: '⚠️ 基础', cls: 'q-low' };
+  },
+
+  speak(text, onEnd) {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = this.rate;
+    u.pitch = this.pitch;
+    if (this.selectedVoice) u.voice = this.selectedVoice;
+    if (onEnd) u.onend = onEnd;
+
+    // Edge 长句分段修复
+    u.onerror = (e) => { if(e.error !== 'canceled') console.warn('TTS error:', e); };
+
+    speechSynthesis.speak(u);
+  },
+
+  stop() {
+    speechSynthesis.cancel();
+  },
+
+  setVoice(name) {
+    this.selectedVoice = this.voices.find(v => v.name === name) || this.voices[0];
+    localStorage.setItem('sl_voice', this.selectedVoice?.name || '');
+    this.updateUI();
+  },
+
+  setRate(val) {
+    this.rate = parseFloat(val);
+    localStorage.setItem('sl_rate', this.rate);
+    const el = document.getElementById('rateVal');
+    if (el) el.textContent = this.rate.toFixed(1) + 'x';
+  },
+
+  setPitch(val) {
+    this.pitch = parseFloat(val);
+    localStorage.setItem('sl_pitch', this.pitch);
+    const el = document.getElementById('pitchVal');
+    if (el) el.textContent = this.pitch.toFixed(1);
+  },
+
+  testSpeak() {
+    this.speak("Hey, how's it going? I haven't seen you in ages! Let's grab a coffee and catch up.");
+  },
+
+  updateUI() {
+    const sel = document.getElementById('voiceSel');
+    if (!sel) return;
+
+    sel.innerHTML = this.voices.map(v => {
+      const q = this.getQualityLabel(v);
+      const flag = v.lang === 'en-US' ? '🇺🇸' : v.lang === 'en-GB' ? '🇬🇧' : v.lang === 'en-AU' ? '🇦🇺' : '🌐';
+      const tag = v.localService ? '' : ' ☁️';
+      return `<option value="${v.name}" ${this.selectedVoice?.name === v.name ? 'selected' : ''}>${flag} ${v.name}${tag}</option>`;
+    }).join('');
+
+    if (this.voices.length === 0) {
+      sel.innerHTML = '<option>未检测到英语语音</option>';
+    }
+
+    const qi = document.getElementById('voiceQuality');
+    if (qi && this.selectedVoice) {
+      const q = this.getQualityLabel(this.selectedVoice);
+      qi.textContent = q.text;
+      qi.className = 'tts-quality ' + q.cls;
+    }
+
+    const rr = document.getElementById('rateRange');
+    if (rr) rr.value = this.rate;
+    const rv = document.getElementById('rateVal');
+    if (rv) rv.textContent = this.rate.toFixed(1) + 'x';
+
+    const pr = document.getElementById('pitchRange');
+    if (pr) pr.value = this.pitch;
+    const pv = document.getElementById('pitchVal');
+    if (pv) pv.textContent = this.pitch.toFixed(1);
+  },
+
+  renderPanel() {
+    const q = this.selectedVoice ? this.getQualityLabel(this.selectedVoice) : { text: '加载中...', cls: 'q-low' };
+    return `
+      <div class="tts-panel">
+        <div class="tts-row">
+          <span class="tts-label">🎙 语音</span>
+          <select class="tts-select" id="voiceSel" onchange="TTS.setVoice(this.value)"></select>
+          <span class="tts-quality ${q.cls}" id="voiceQuality">${q.text}</span>
+          <button class="btn btn-sm tts-test" onclick="TTS.testSpeak()">🔊 试听</button>
+        </div>
+        <div class="tts-row">
+          <span class="tts-label">🐢 语速</span>
+          <input type="range" class="tts-range" id="rateRange" min="0.3" max="1.5" step="0.1" value="${this.rate}" oninput="TTS.setRate(this.value)">
+          <span class="tts-val" id="rateVal">${this.rate.toFixed(1)}x</span>
+          <span class="tts-label" style="margin-left:8px">🎵 语调</span>
+          <input type="range" class="tts-range" id="pitchRange" min="0.5" max="1.5" step="0.1" value="${this.pitch}" oninput="TTS.setPitch(this.value)">
+          <span class="tts-val" id="pitchVal">${this.pitch.toFixed(1)}</span>
+        </div>
+        <div class="tts-tip" id="ttsTip">
+          💡 <b>推荐</b>：使用 <b>Microsoft Edge</b> 浏览器可获得最佳朗读效果（自带神经网络语音，接近真人）。
+          语速建议初学者设为 0.7-0.8，熟练后调至 0.9-1.0。
+          ${this.voices.length ? '当前检测到 ' + this.voices.length + ' 个英语语音。' : '⚠️ 未检测到语音，请稍等或刷新页面。'}
+        </div>
+      </div>`;
+  }
+};
+
+// ==================== APP STATE ====================
+let eps=[], cur=null, showCn=true, showGr=true, showSt=false, fSize=16, aTab='vocab', vFil='all', mastered={};
+const LS_EP='sl3_ep', LS_MA='sl3_ma';
+
+function init(){
+  const s=localStorage.getItem(LS_EP);
+  if(s){try{eps=JSON.parse(s)}catch(e){eps=[]}}
+  const m=localStorage.getItem(LS_MA);
+  if(m){try{mastered=JSON.parse(m)}catch(e){}}
+  TTS.init();
+  renderGrid();updTotal();
+}
+
+function saveEp(){localStorage.setItem(LS_EP,JSON.stringify(eps))}
+function saveMa(){localStorage.setItem(LS_MA,JSON.stringify(mastered))}
+
+// ==================== GRID ====================
+function renderGrid(){
+  const g=document.getElementById('epGrid');
+  document.getElementById('epCnt').textContent=eps.length?`(共${eps.length}个)`:'(暂无数据)';
+  if(!eps.length){
+    g.innerHTML=`<div class="empty"><div class="empty-ic">📭</div><div class="empty-t">还没有学习内容</div><div class="empty-d">点击右上角「➕ 导入台词」上传 JSON 文件开始学习</div><button class="btn btn-p" onclick="openModal()">➕ 导入台词</button></div>`;
+    return;
+  }
+  g.innerHTML=eps.map((e,i)=>{
+    const p=getProg(e.id), st=p>=100?'✅':p>0?'📖':'📄';
+    return `<div class="ep-card ${cur?.id===e.id?'act':''}" onclick="selEp(${i})">
+      <span class="ep-st">${st}</span>
+      <div class="ep-num">片段 ${String(i+1).padStart(2,'0')}</div>
+      <div class="ep-name">${e.title||'未命名'}</div>
+      <div class="ep-desc">${e.description||''}</div>
+      <div class="ep-prog"><div class="ep-prog-bar" style="width:${p}%"></div></div>
+      <span class="ep-del" onclick="event.stopPropagation();delEp(${i})" title="删除">🗑️</span>
+    </div>`;
+  }).join('');
+}
+
+function getProg(id){const e=eps.find(x=>x.id===id);if(!e)return 0;const m=mastered[`ep_${id}`]||[];return Math.round(m.length/e.dialogues.length*100)}
+function updTotal(){let t=0,m=0;eps.forEach(e=>{t+=e.dialogues.length;m+=(mastered[`ep_${e.id}`]||[]).length});const p=t?Math.round(m/t*100):0;document.getElementById('totalProg').style.width=p+'%';document.getElementById('totalPct').textContent=p+'%'}
+function toggleEpPanel(){const a=document.getElementById('epArea');a.classList.toggle('collapsed');document.getElementById('epIcon').textContent=a.classList.contains('collapsed')?'▶':'▼'}
+function delEp(i){if(!confirm(`删除「${eps[i].title}」？`))return;delete mastered[`ep_${eps[i].id}`];eps.splice(i,1);if(cur?.id===eps[i]?.id){cur=null;renderMain()}saveEp();saveMa();renderGrid();updTotal()}
+function clearAllData(){if(!confirm('清空所有数据？'))return;eps=[];cur=null;mastered={};localStorage.removeItem(LS_EP);localStorage.removeItem(LS_MA);renderGrid();updTotal();renderMain();document.getElementById('statsBar').classList.remove('show')}
+
+// ==================== SELECT ====================
+function selEp(i){
+  cur=eps[i];renderGrid();renderMain();
+  document.getElementById('statsBar').classList.add('show');
+  document.getElementById('stT').textContent=cur.title;
+  document.getElementById('stS').textContent=cur.dialogues.length;
+  document.getElementById('stW').textContent=(cur.vocabulary||[]).length;
+  document.getElementById('stI').textContent=(cur.idioms||[]).length;
+  document.getElementById('stG').textContent=(cur.grammarPoints||[]).length;
+}
+
+// ==================== RENDER MAIN ====================
+function renderMain(){
+  const box=document.getElementById('mainBox');
+  if(!cur){
+    box.innerHTML=`<div class="welc"><div class="welc-ic">🎬</div><div class="welc-t">${eps.length?'选择片段开始学习':'导入台词开始学习'}</div><div class="welc-d">${eps.length?'点击上方卡片选择':'准备好 JSON 文件，点击导入。<br>💡 推荐用 Edge 浏览器获得最佳朗读体验'}</div></div>`;
+    return;
+  }
+  const sp={},cls=['sp0','sp1','sp2','sp3','sp4'];let ci=0;
+  cur.dialogues.forEach(d=>{if(!sp[d.speaker]){sp[d.speaker]=cls[ci%5];ci++}});
+  const mk=`ep_${cur.id}`,ml=mastered[mk]||[];
+
+  box.innerHTML=`
+    <div class="dl-pan" id="dlPan">
+      ${TTS.renderPanel()}
+      <div class="dl-ctrl">
+        <label class="tgl-l">中文<label class="tgl"><input type="checkbox" ${showCn?'checked':''} onchange="tgCn(this.checked)"><span class="tgl-s"></span></label></label>
+        <label class="tgl-l">语法<label class="tgl"><input type="checkbox" ${showGr?'checked':''} onchange="tgGr(this.checked)"><span class="tgl-s"></span></label></label>
+        <label class="tgl-l">拆解<label class="tgl"><input type="checkbox" ${showSt?'checked':''} onchange="tgSt(this.checked)"><span class="tgl-s"></span></label></label>
+        <button class="btn btn-sm" onclick="chgFont(-1)">A-</button>
+        <button class="btn btn-sm" onclick="chgFont(1)">A+</button>
+        <button class="btn btn-sm btn-g" onclick="readAll()">🔊 朗读全部</button>
+        <button class="btn btn-sm" onclick="stopRd()">⏹ 停止</button>
+        <div class="lgd"><div class="lgd-i"><div class="lgd-d b"></div>基础</div><div class="lgd-i"><div class="lgd-d i"></div>进阶</div><div class="lgd-i"><div class="lgd-d a"></div>高级</div></div>
+      </div>
+      <div id="dlList">${cur.dialogues.map((d,i)=>{
+        const im=ml.includes(i);
+        return `<div class="dl-item anim ${im?'done':''}" style="animation-delay:${i*.03}s" id="s_${i}" onclick="hlSent(${i})">
+          <div class="dl-sp ${sp[d.speaker]}">${d.speaker}</div>
+          <div class="dl-en" style="font-size:${fSize}px">${mkWords(d.english)}</div>
+          <div class="dl-cn ${showCn?'':'hid'}" id="cn_${i}">${d.chinese}</div>
+          ${d.grammar?`<div class="dl-gr ${showGr?'':'hid'}" id="gr_${i}">${d.grammar}</div>`:''}
+          ${d.structure?`<div class="dl-st ${showSt?'':'hid'}" id="st_${i}">${d.structure}</div>`:''}
+          <div class="s-act">
+            <button class="s-btn" onclick="event.stopPropagation();rdSent(${i})" title="朗读">🔊</button>
+            <button class="s-btn" onclick="event.stopPropagation();tgDone(${i})" title="标记">${im?'↩️':'✅'}</button>
+          </div>
+        </div>`;
+      }).join('')}</div>
+    </div>
+    <div class="vp">
+      <div class="vp-tabs">
+        <button class="vp-tab ${aTab==='vocab'?'on':''}" onclick="swTab('vocab',this)">📝 词汇</button>
+        <button class="vp-tab ${aTab==='idioms'?'on':''}" onclick="swTab('idioms',this)">🔥 短语</button>
+        <button class="vp-tab ${aTab==='grammar'?'on':''}" onclick="swTab('grammar',this)">📐 语法</button>
+      </div>
+      <div class="vp-body" id="vpBody">${rTab()}</div>
+    </div>`;
+
+  // 延迟更新语音选择器UI
+  setTimeout(() => TTS.updateUI(), 100);
+}
+
+function mkWords(en){
+  const vm={};(cur.vocabulary||[]).forEach(v=>{vm[v.word.toLowerCase()]=v.difficulty||'基础'});
+  return en.replace(/([a-zA-Z'']+)/g,m=>{
+    const lw=m.toLowerCase().replace(/['']/g,"'"),d=vm[lw];
+    const c=d==='基础'?'h-b':d==='进阶'?'h-i':d==='高级'?'h-a':'';
+    return `<span class="w ${c}" onmouseenter="showTip(event,'${m.replace(/'/g,"\\'")}')" onmouseleave="hideTip()" onclick="event.stopPropagation();say('${m.replace(/'/g,"\\'")}')">${m}</span>`;
+  });
+}
+
+// ==================== TABS ====================
+function rTab(){if(aTab==='vocab')return rVocab();if(aTab==='idioms')return rIdioms();return rGram()}
+
+function rVocab(){
+  const v=cur.vocabulary||[];
+  if(!v.length)return '<div style="text-align:center;color:var(--t3);padding:30px">暂无词汇</div>';
+  const fv=vFil==='all'?v:v.filter(w=>w.difficulty===vFil);
+  return `<div class="df">${['all','基础','进阶','高级'].map(f=>`<button class="df-b ${vFil===f?'on':''}" onclick="setFil('${f}')">${f==='all'?'全部':f}</button>`).join('')}</div>
+    ${fv.map((w,i)=>`<div class="vc" onclick="this.classList.toggle('exp')" id="vc_${i}">
+      <div class="vc-hd"><div><div class="vc-w">${w.word}</div><div class="vc-ph" onclick="event.stopPropagation();say('${w.word}')">${w.phonetic||''} 🔈</div></div>
+      <div class="vc-badges"><span class="vc-pos">${w.partOfSpeech||''}</span>${w.difficulty?`<span class="vc-diff ${w.difficulty==='基础'?'b':w.difficulty==='进阶'?'i':'a'}">${w.difficulty}</span>`:''}</div></div>
+      <div class="vc-m">${w.meaning}</div>
+      ${w.exampleSentence?`<div class="vc-ex">"${w.exampleSentence}"<div class="vc-exc">${w.exampleCn||''}</div></div>`:''}
+      <div class="vc-det">${w.roots?`<div class="vc-sec"><div class="vc-sec-t">🌱 词根词缀</div><div class="vc-sec-c">${w.roots}</div></div>`:''}
+        ${w.collocations?.length?`<div class="vc-sec"><div class="vc-sec-t">🔗 搭配</div>${w.collocations.map(c=>`<div class="col-i"><span class="col-p">${c.phrase}</span><span class="col-m">${c.meaning}</span></div>`).join('')}</div>`:''}</div>
+    </div>`).join('')}`;
+}
+
+function rIdioms(){
+  const ids=cur.idioms||[];
+  if(!ids.length)return '<div style="text-align:center;color:var(--t3);padding:30px">暂无短语</div>';
+  return ids.map(d=>`<div class="id-c"><div class="id-p">${d.phrase}</div>${d.literal?`<div class="id-l">💡 字面：${d.literal}</div>`:''}<div class="id-m">📌 ${d.meaning}</div><div class="id-ex">"${d.example}"<div class="id-exc">${d.exampleCn||''}</div></div></div>`).join('');
+}
+
+function rGram(){
+  const gp=cur.grammarPoints||[];
+  if(!gp.length)return '<div style="text-align:center;color:var(--t3);padding:30px">暂无语法</div>';
+  return gp.map(g=>`<div class="gr-c"><div class="gr-t">📐 ${g.title}</div><div class="gr-exp">${g.explanation}</div>${g.pattern?`<div class="gr-pat">📏 ${g.pattern}</div>`:''}<div class="gr-ex">📝 "${g.example}"</div></div>`).join('');
+}
+
+function swTab(t,el){aTab=t;document.querySelectorAll('.vp-tab').forEach(b=>b.classList.remove('on'));el.classList.add('on');document.getElementById('vpBody').innerHTML=rTab()}
+function setFil(f){vFil=f;document.getElementById('vpBody').innerHTML=rVocab()}
+
+// ==================== TOGGLES ====================
+function tgCn(v){showCn=v;document.querySelectorAll('.dl-cn').forEach(e=>e.classList.toggle('hid',!v))}
+function tgGr(v){showGr=v;document.querySelectorAll('.dl-gr').forEach(e=>e.classList.toggle('hid',!v))}
+function tgSt(v){showSt=v;document.querySelectorAll('.dl-st').forEach(e=>e.classList.toggle('hid',!v))}
+function chgFont(d){fSize=Math.max(12,Math.min(24,fSize+d));document.querySelectorAll('.dl-en').forEach(e=>e.style.fontSize=fSize+'px')}
+
+// ==================== SENTENCE ====================
+function hlSent(i){
+  document.querySelectorAll('.dl-item').forEach(e=>e.classList.remove('act-s'));
+  document.getElementById('s_'+i)?.classList.add('act-s');
+  const v=cur.vocabulary||[],sent=cur.dialogues[i].english.toLowerCase();
+  v.forEach((w,vi)=>{
+    const c=document.getElementById('vc_'+vi);
+    if(c){const m=sent.includes(w.word.toLowerCase());c.style.borderColor=m?'var(--acc)':'var(--bdr)';c.style.boxShadow=m?'0 0 6px rgba(59,130,246,.25)':'none'}
+  });
+}
+
+function rdSent(i){ TTS.speak(cur.dialogues[i].english); hlSent(i); }
+function say(word){ TTS.speak(word); }
+
+let rdg=false, rdI=0;
+function readAll(){ rdg=true; rdI=0; rdNext(); }
+function rdNext(){
+  if(!rdg||rdI>=cur.dialogues.length){rdg=false;return}
+  hlSent(rdI);
+  document.getElementById('s_'+rdI)?.scrollIntoView({behavior:'smooth',block:'center'});
+  TTS.speak(cur.dialogues[rdI].english, ()=>{
+    rdI++;
+    if(rdg) setTimeout(rdNext, 500);
+  });
+}
+function stopRd(){ rdg=false; TTS.stop(); }
+
+function tgDone(i){
+  const k=`ep_${cur.id}`;if(!mastered[k])mastered[k]=[];
+  const l=mastered[k],p=l.indexOf(i);p>-1?l.splice(p,1):l.push(i);
+  saveMa();renderMain();renderGrid();updTotal();
+}
+
+// ==================== TOOLTIP ====================
+function showTip(ev,word){
+  const v=(cur.vocabulary||[]).find(x=>x.word.toLowerCase()===word.toLowerCase());
+  const tip=document.getElementById('wTip');
+  document.getElementById('tipW').textContent=word;
+  if(v){
+    document.getElementById('tipP').textContent=v.phonetic||'';
+    document.getElementById('tipM').textContent=v.meaning;
+    const dc=v.difficulty==='基础'?'var(--grn)':v.difficulty==='进阶'?'var(--org)':'var(--red)';
+    document.getElementById('tipD').innerHTML=v.difficulty?`<span style="color:${dc};font-weight:700">${v.difficulty}</span>`:'';
+  }else{
+    document.getElementById('tipP').textContent='';
+    document.getElementById('tipM').textContent='(点击朗读)';
+    document.getElementById('tipD').textContent='';
+  }
+  const r=ev.target.getBoundingClientRect();
+  tip.style.left=Math.min(r.left,innerWidth-290)+'px';
+  tip.style.top=(r.bottom+6)+'px';
+  tip.classList.add('show');
+}
+function hideTip(){document.getElementById('wTip').classList.remove('show')}
+
+// ==================== IMPORT ====================
+function openModal(){document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show')}
+function handleFile(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{document.getElementById('jsonIn').value=e.target.result};r.readAsText(f)}
+
+function doImport(){
+  const raw=document.getElementById('jsonIn').value.trim();
+  if(!raw){alert('请输入JSON数据');return}
+  try{
+    let d=JSON.parse(raw);if(!Array.isArray(d))d=[d];
+    let added=0,updated=0;
+    d.forEach(ep=>{
+      if(!ep.id)ep.id=Date.now()+Math.floor(Math.random()*10000);
+      if(!ep.dialogues)throw new Error('需要dialogues数组');
+      const ei=eps.findIndex(e=>e.id===ep.id);
+      if(ei>-1){eps[ei]=ep;updated++}else{eps.push(ep);added++}
+    });
+    saveEp();renderGrid();updTotal();closeModal();
+    document.getElementById('jsonIn').value='';document.getElementById('fInput').value='';
+    alert(`✅ 新增${added}个，更新${updated}个，共${eps.length}个`);
+  }catch(e){alert('❌ JSON错误：'+e.message)}
+}
+
+function loadTpl(){
+  document.getElementById('jsonIn').value=JSON.stringify([{"id":100,"title":"片段标题","description":"描述","dialogues":[{"speaker":"A","english":"Hello, how are you?","chinese":"你好吗？","grammar":"一般现在时疑问句","structure":"How are you?"}],"vocabulary":[{"word":"hello","phonetic":"/həˈloʊ/","meaning":"你好","partOfSpeech":"感叹词","difficulty":"基础","roots":"问候语","exampleSentence":"Hello there!","exampleCn":"你好！","collocations":[{"phrase":"say hello","meaning":"打招呼"}]}],"idioms":[{"phrase":"how are you","meaning":"你好吗","literal":"你怎样","example":"How are you doing?","exampleCn":"你好吗？"}],"grammarPoints":[{"title":"be动词疑问句","explanation":"把be动词提到主语前","example":"Are you happy?","pattern":"Am/Is/Are + 主语 + ...?"}]}],null,2);
+}
+
+function exportVocab(){
+  if(!cur){alert('请先选择片段');return}
+  let t=`📺 ${cur.title}\n${'='.repeat(50)}\n\n📝 词汇\n${'-'.repeat(30)}\n`;
+  (cur.vocabulary||[]).forEach(v=>{t+=`\n★ ${v.word} ${v.phonetic||''} [${v.partOfSpeech||''}] ${v.difficulty||''}\n  ${v.meaning}\n`;if(v.roots)t+=`  记忆: ${v.roots}\n`;if(v.exampleSentence)t+=`  例: ${v.exampleSentence} / ${v.exampleCn||''}\n`;(v.collocations||[]).forEach(c=>t+=`  搭配: ${c.phrase} — ${c.meaning}\n`)});
+  t+=`\n\n🔥 短语\n${'-'.repeat(30)}\n`;
+  (cur.idioms||[]).forEach(d=>{t+=`\n💬 ${d.phrase}\n  ${d.meaning}\n  例: ${d.example} / ${d.exampleCn||''}\n`});
+  t+=`\n\n📐 语法\n${'-'.repeat(30)}\n`;
+  (cur.grammarPoints||[]).forEach(g=>{t+=`\n📌 ${g.title}\n  ${g.explanation}\n  公式: ${g.pattern||''}\n  例: ${g.example}\n`});
+  const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`笔记_${cur.title}.txt`;a.click();URL.revokeObjectURL(url)
+}
+
+init();
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal()});
+</script>
+</body>
+</html>
